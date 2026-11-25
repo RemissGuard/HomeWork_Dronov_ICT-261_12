@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS
+п»ї#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,35 +17,35 @@ int main()
 	system("chcp 1251");
 	char fname[50];
 	int cnt;
-	puts("Введите имя файла");
+	puts("Р’РІРµРґРёС‚Рµ РёРјСЏ С„Р°Р№Р»Р°");
 	scanf("%s",&fname);
-	puts("Введите количество питомцев");
+	puts("Р’РІРµРґРёС‚Рµ РєРѕР»РёС‡РµСЃС‚РІРѕ РїРёС‚РѕРјС†РµРІ");
 	scanf("%d",&cnt);
-	if (cnt <= 0)puts("Некорректное количество питомцев");
+	if (cnt <= 0)puts("РќРµРєРѕСЂСЂРµРєС‚РЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РїРёС‚РѕРјС†РµРІ");
 	p_t p[cnt];
 	if (p == NULL)
 	{
-		puts("Ошибка выделения памяти");
+		puts("РћС€РёР±РєР° РІС‹РґРµР»РµРЅРёСЏ РїР°РјСЏС‚Рё");
 		return 1;
 	}
 	for (int i = 0; i < cnt; i++)
 	{
-		puts("Информация о питомце");
+		puts("РРЅС„РѕСЂРјР°С†РёСЏ Рѕ РїРёС‚РѕРјС†Рµ");
 
-		printf("Кличка:");
+		printf("РљР»РёС‡РєР°:");
 		scanf(" %s",&p[i].name);
-		printf("Вид животного:");
+		printf("Р’РёРґ Р¶РёРІРѕС‚РЅРѕРіРѕ:");
 		scanf(" %s",&p[i].animal);
-		printf("Порода:");
+		printf("РџРѕСЂРѕРґР°:");
 		scanf(" %s",&p[i].type);
-		printf("Возраст:");
+		printf("Р’РѕР·СЂР°СЃС‚:");
 		scanf(" %d",&p[i].age);
-		printf("Вес:");
+		printf("Р’РµСЃ:");
 		scanf(" %d",&p[i].weight);
 	}
 	if (writefile(fname,p,cnt))
 	{
-		puts("Данные успешно записаны в файл");
+		puts("Р”Р°РЅРЅС‹Рµ СѓСЃРїРµС€РЅРѕ Р·Р°РїРёСЃР°РЅС‹ РІ С„Р°Р№Р»");
 		return 1;
 	}
 }
@@ -55,11 +55,11 @@ int writefile(char *fname, p_t *p, int size)
 	FILE* out;
 	if ((out = fopen(fname, "wt")) == NULL)
 	{
-		printf("Ошибка открытия файла для записи");
+		printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° РґР»СЏ Р·Р°РїРёСЃРё");
 		return 0;
 	}
 	for (int i = 0; i < size; i++)
-		fprintf(out, "\nКличка:%s ;\nВид животного:%s ;\nПорода:%s ;\nВозраст:%d ;\nВес:%d\n", p[i].name,p[i].animal,p[i].type,p[i].age,p[i].weight);
+		fprintf(out, "\nРљР»РёС‡РєР°:%s ;\nР’РёРґ Р¶РёРІРѕС‚РЅРѕРіРѕ:%s ;\nРџРѕСЂРѕРґР°:%s ;\nР’РѕР·СЂР°СЃС‚:%d ;\nР’РµСЃ:%d\n", p[i].name,p[i].animal,p[i].type,p[i].age,p[i].weight);
 	fclose(out);
 	return 1;
 }
